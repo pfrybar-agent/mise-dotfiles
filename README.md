@@ -21,6 +21,17 @@ later `mise` commands on this machine include them too.
 Machine-specific settings go in `~/.gitconfig.local` (Git, including credential
 helpers) and `~/.zshrc.local` (zsh). The bootstrap leaves both files alone.
 
+Tools for one machine go in `~/.config/mise/config.local.toml`, which Git
+ignores. `mise use -g` writes to the committed `config.toml`, so use the
+`mise-local` shell function instead:
+
+```sh
+mise-local kubectl@latest
+```
+
+It runs `mise use --path ~/.config/mise/config.local.toml`. To remove a tool,
+run `mise unuse --path ~/.config/mise/config.local.toml kubectl`.
+
 ### Full macOS setup
 
 This sequence assumes a fresh machine, with the SSH signing key at

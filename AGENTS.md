@@ -10,6 +10,8 @@ for people setting up a machine.
 - `config.toml`: tools for every machine, the Prezto clone, the dotfiles copy
   and the `bootstrap` task.
 - `config.personal.toml`: extra tools for `mise -E personal`.
+- `*.local.toml` and `conf.d/` are ignored: `config.local.toml` holds one
+  machine's tools and `miserc.local.toml` its saved `MISE_ENV`.
 - `home/dot-*`: copied to `~/.*`, so `home/dot-zshrc` becomes `~/.zshrc`. Edit
   them here: the next bootstrap overwrites edits made in `~`.
 - `post-install.sh`: the `bootstrap` task. It runs on every bootstrap, so keep
@@ -47,8 +49,8 @@ Atuin. Update it with any change in behavior.
 
 - Everything must work on macOS and Linux, including the workbench image.
 - Secrets never go in the repository. Machine-specific settings belong in
-  `~/.gitconfig.local` and `~/.zshrc.local`; keep the include of
-  `~/.gitconfig.local` last in `home/dot-gitconfig`.
+  `~/.gitconfig.local`, `~/.zshrc.local` and `config.local.toml`; keep the
+  include of `~/.gitconfig.local` last in `home/dot-gitconfig`.
 - Shell scripts use Bash with `set -euo pipefail`, 4-space indentation and
   short lowercase comments. Zsh files start with `# -*- mode: sh -*-`.
 - Keep `MISE_VERSION: v<version>` in the workflow in that form: Renovate

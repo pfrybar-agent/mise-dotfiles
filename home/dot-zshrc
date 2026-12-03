@@ -25,6 +25,11 @@ if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 fi
 
+# add tools for this machine only, e.g. `mise-local k9s@latest`
+mise-local() {
+  mise use --path "$HOME/.config/mise/config.local.toml" "$@"
+}
+
 # prezto
 prezto_dir="${ZDOTDIR:-$HOME}/.zprezto"
 [ -s "$prezto_dir/init.zsh" ] && source "$prezto_dir/init.zsh"

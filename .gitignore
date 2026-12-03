@@ -1,0 +1,3 @@
+# Machine-specific mise config, never committed.
+*.local.toml
+conf.d/
