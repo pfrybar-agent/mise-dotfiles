@@ -157,7 +157,9 @@ jobs:
 
   macos:
     runs-on: macos-latest
-    timeout-minutes: 15
+    # Includes queueing for an arm64 runner, which can take a while when GitHub
+    # is short of them; the steps themselves take about a minute.
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v7
