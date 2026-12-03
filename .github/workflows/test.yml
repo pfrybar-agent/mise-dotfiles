@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  MISE_VERSION: v2026.11.2
+  MISE_VERSION: v2026.12.2
   # mise asks GitHub's API which version is "latest"; a token avoids its rate
   # limit for anonymous requests.
   GITHUB_TOKEN: ${{ github.token }}
